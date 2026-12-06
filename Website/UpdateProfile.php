@@ -1,6 +1,12 @@
 <?php
 
 session_start();
+
+if (!isset($_SESSION['uid'])) {
+    header('Location: login.php');
+    exit();
+}
+
 include 'init.php';
 
 echo "<h1 class='text-center'>Update Member</h1>";
@@ -10,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Get Variables From The Form
 
-    $id 	= $_POST['userid'];
+    $id 	= $_SESSION['uid'];
     $user 	= $_POST['username'];
     $email 	= $_POST['email'];
     $name 	= $_POST['full'];
